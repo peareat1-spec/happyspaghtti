@@ -483,6 +483,38 @@
       display: flex;
       justify-content: space-between;
     }
+
+      .category-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px auto;
+    max-width: 900px;
+  }
+  
+    .category-tabs button {
+    background-color: #EFECE6;
+    color: #2C2C2C;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .category-tabs button.active {
+    background-color: #FF8C42;
+    color: #FFFFFF;
+  }
+  /* 다크 모드일 때 버튼 색깔 */
+  body.dark-mode .category-tabs button {
+    background-color: #2F2F38;
+    color: #EAEAEA;
+  }
+  body.dark-mode .category-tabs button.active {
+    background-color: #E07A38;
+    color: #FFFFFF;
+  }
   </style>
 </head>
 <body>
@@ -590,7 +622,7 @@
     [
       {
         "id": "sample-1",
-        "youtubeId": "jfKfPfyJRdk",
+        "youtubeId": "Yuw8TnTei58",
         "title": "마음이 차분해지는 따뜻한 로파이 공부·휴식 음악",
         "category": "공부 · 힐링 음악",
         "level": 3,
