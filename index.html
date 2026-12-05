@@ -907,9 +907,7 @@
       }
     });
   }
-<!-- 🍝 해피스파게티 흔들흔들 말풍선 이스터에그 (기존 코드 수정 없음) -->
 <style>
-  /* 스파게티 비 내리기 */
   @keyframes pastaFall {
     0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
     100% { transform: translateY(105vh) rotate(360deg); opacity: 0.7; }
@@ -918,24 +916,19 @@
     position: fixed;
     top: -40px;
     font-size: 32px;
-    z-index: 9999;
+    z-index: 99999;
     pointer-events: none;
     animation: pastaFall linear forwards;
   }
-
-  /* 로고 흔들흔들 댄스 애니메이션 */
   @keyframes logoWiggle {
     0%, 100% { transform: rotate(0deg) scale(1); }
-    20% { transform: rotate(-10deg) scale(1.12); }
-    40% { transform: rotate(10deg) scale(1.12); }
-    60% { transform: rotate(-8deg) scale(1.08); }
-    80% { transform: rotate(8deg) scale(1.08); }
+    25% { transform: rotate(-10deg) scale(1.12); }
+    50% { transform: rotate(10deg) scale(1.12); }
+    75% { transform: rotate(-8deg) scale(1.08); }
   }
   .brand-wiggle {
-    animation: logoWiggle 0.65s ease-in-out 2;
+    animation: logoWiggle 0.6s ease-in-out 2 !important;
   }
-
-  /* 귀여운 말풍선 스타일 */
   .pasta-speech-bubble {
     position: fixed;
     top: 86px;
@@ -948,10 +941,10 @@
     font-size: 14px;
     font-weight: 700;
     box-shadow: 0 6px 16px rgba(140, 90, 60, 0.2);
-    z-index: 10000;
+    z-index: 100000;
     opacity: 0;
     transform: translateY(-8px) scale(0.9);
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.3s ease;
     pointer-events: none;
   }
   .pasta-speech-bubble::before {
@@ -970,60 +963,50 @@
 </style>
 
 <script>
-  (function() {
-    let clickCount = 0;
-    let clickTimer = null;
-    const logoArea = document.querySelector(".brand");
+  document.addEventListener("click", function(e) {
+    const logoArea = e.target.closest(".brand");
+    if (!logoArea) return;
 
-    if (logoArea) {
-      logoArea.style.cursor = "pointer";
-      logoArea.addEventListener("click", function() {
-        clickCount++;
-        clearTimeout(clickTimer);
-        clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
+    window._pastaClick = (window._pastaClick || 0) + 1;
+    clearTimeout(window._pastaTimer);
+    window._pastaTimer = setTimeout(() => { window._pastaClick = 0; }, 2000);
 
-        if (clickCount === 5) {
-          clickCount = 0;
+    if (window._pastaClick >= 3) {
+      window._pastaClick = 0;
 
-          // 1. 로고 흔들흔들!
-          logoArea.classList.remove("brand-wiggle");
-          void logoArea.offsetWidth; // 애니메이션 초기화
-          logoArea.classList.add("brand-wiggle");
+      logoArea.classList.remove("brand-wiggle");
+      void logoArea.offsetWidth;
+      logoArea.classList.add("brand-wiggle");
 
-          // 2. 로고 아래 말풍선 띄우기
-          const existingBubble = document.querySelector(".pasta-speech-bubble");
-          if (existingBubble) existingBubble.remove();
+      const oldBubble = document.querySelector(".pasta-speech-bubble");
+      if (oldBubble) oldBubble.remove();
 
-          const bubble = document.createElement("div");
-          bubble.className = "pasta-speech-bubble";
-          bubble.textContent = "🍝 우리 같이 파티하자! 🎉";
-          document.body.appendChild(bubble);
+      const bubble = document.createElement("div");
+      bubble.className = "pasta-speech-bubble";
+      bubble.textContent = "🍝 우리 같이 파티하자! 🎉";
+      document.body.appendChild(bubble);
 
-          requestAnimationFrame(() => bubble.classList.add("show"));
+      requestAnimationFrame(() => bubble.classList.add("show"));
 
-          setTimeout(() => {
-            bubble.classList.remove("show");
-            setTimeout(() => bubble.remove(), 300);
-          }, 3200);
+      setTimeout(() => {
+        bubble.classList.remove("show");
+        setTimeout(() => bubble.remove(), 300);
+      }, 3200);
 
-          // 3. 하늘에서 스파게티 파티 비 내리기
-          const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨", "🎉"];
-          for (let i = 0; i < 35; i++) {
-            setTimeout(() => {
-              const drop = document.createElement("div");
-              drop.className = "pasta-egg";
-              drop.textContent = items[Math.floor(Math.random() * items.length)];
-              drop.style.left = Math.random() * 95 + "vw";
-              drop.style.animationDuration = (Math.random() * 2 + 2) + "s";
-              document.body.appendChild(drop);
-              setTimeout(() => drop.remove(), 4000);
-            }, i * 60);
-          }
-        }
-      });
+      const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨", "🎉"];
+      for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+          const drop = document.createElement("div");
+          drop.className = "pasta-egg";
+          drop.textContent = items[Math.floor(Math.random() * items.length)];
+          drop.style.left = Math.random() * 95 + "vw";
+          drop.style.animationDuration = (Math.random() * 2 + 2) + "s";
+          document.body.appendChild(drop);
+          setTimeout(() => drop.remove(), 4000);
+        }, i * 60);
+      }
     }
-  })();
+  });
 </script>
-
 
 </html>
