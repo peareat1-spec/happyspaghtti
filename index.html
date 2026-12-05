@@ -890,124 +890,108 @@
     renderGrid();
   </script>
 
-</body>
-  <script>
-  function filterVideos(category, clickedBtn) {
-    document.querySelectorAll('.category-tabs button').forEach(btn => {
-      btn.classList.remove('active');
-    });
-    clickedBtn.classList.add('active');
-
-    const cards = document.querySelectorAll('.video-card');
-    cards.forEach(card => {
-      const categories = card.getAttribute('data-category') || '';
-      if (category === 'all' || categories.includes(category)) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
-<style>
-  @keyframes pastaFall {
-    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.7; }
-  }
-  .pasta-egg {
-    position: fixed;
-    top: -40px;
-    font-size: 32px;
-    z-index: 99999;
-    pointer-events: none;
-    animation: pastaFall linear forwards;
-  }
-  @keyframes logoWiggle {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(-10deg) scale(1.12); }
-    50% { transform: rotate(10deg) scale(1.12); }
-    75% { transform: rotate(-8deg) scale(1.08); }
-  }
-  .brand-wiggle {
-    animation: logoWiggle 0.6s ease-in-out 2 !important;
-  }
-  .pasta-speech-bubble {
-    position: fixed;
-    top: 86px;
-    left: 36px;
-    background-color: #FFFDF8;
-    color: #4A3B32;
-    border: 2px solid #D96B43;
-    border-radius: 18px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    box-shadow: 0 6px 16px rgba(140, 90, 60, 0.2);
-    z-index: 100000;
-    opacity: 0;
-    transform: translateY(-8px) scale(0.9);
-    transition: all 0.3s ease;
-    pointer-events: none;
-  }
-  .pasta-speech-bubble::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 24px;
-    border-width: 0 8px 10px 8px;
-    border-style: solid;
-    border-color: transparent transparent #D96B43 transparent;
-  }
-  .pasta-speech-bubble.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-</style>
-
-<script>
-  document.addEventListener("click", function(e) {
-    const logoArea = e.target.closest(".brand");
-    if (!logoArea) return;
-
-    window._pastaClick = (window._pastaClick || 0) + 1;
-    clearTimeout(window._pastaTimer);
-    window._pastaTimer = setTimeout(() => { window._pastaClick = 0; }, 2000);
-
-    if (window._pastaClick >= 3) {
-      window._pastaClick = 0;
-
-      logoArea.classList.remove("brand-wiggle");
-      void logoArea.offsetWidth;
-      logoArea.classList.add("brand-wiggle");
-
-      const oldBubble = document.querySelector(".pasta-speech-bubble");
-      if (oldBubble) oldBubble.remove();
-
-      const bubble = document.createElement("div");
-      bubble.className = "pasta-speech-bubble";
-      bubble.textContent = "🍝 우리 같이 파티하자! 🎉";
-      document.body.appendChild(bubble);
-
-      requestAnimationFrame(() => bubble.classList.add("show"));
-
-      setTimeout(() => {
-        bubble.classList.remove("show");
-        setTimeout(() => bubble.remove(), 300);
-      }, 3200);
-
-      const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨", "🎉"];
-      for (let i = 0; i < 35; i++) {
-        setTimeout(() => {
-          const drop = document.createElement("div");
-          drop.className = "pasta-egg";
-          drop.textContent = items[Math.floor(Math.random() * items.length)];
-          drop.style.left = Math.random() * 95 + "vw";
-          drop.style.animationDuration = (Math.random() * 2 + 2) + "s";
-          document.body.appendChild(drop);
-          setTimeout(() => drop.remove(), 4000);
-        }, i * 60);
-      }
+  <!-- 🍝 해피스파게티 흔들흔들 말풍선 이스터에그 -->
+  <style>
+    @keyframes pastaFall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.7; }
     }
-  });
-</script>
+    .pasta-egg {
+      position: fixed;
+      top: -40px;
+      font-size: 32px;
+      z-index: 99999;
+      pointer-events: none;
+      animation: pastaFall linear forwards;
+    }
+    @keyframes logoWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.12); }
+      50% { transform: rotate(10deg) scale(1.12); }
+      75% { transform: rotate(-8deg) scale(1.08); }
+    }
+    .brand-wiggle {
+      animation: logoWiggle 0.6s ease-in-out 2 !important;
+    }
+    .pasta-speech-bubble {
+      position: fixed;
+      top: 86px;
+      left: 36px;
+      background-color: #FFFDF8;
+      color: #4A3B32;
+      border: 2px solid #D96B43;
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(140, 90, 60, 0.2);
+      z-index: 100000;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.9);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .pasta-speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 24px;
+      border-width: 0 8px 10px 8px;
+      border-style: solid;
+      border-color: transparent transparent #D96B43 transparent;
+    }
+    .pasta-speech-bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
 
+  <script>
+    document.addEventListener("click", function(e) {
+      const logoArea = e.target.closest(".brand");
+      if (!logoArea) return;
+
+      window._pastaClick = (window._pastaClick || 0) + 1;
+      clearTimeout(window._pastaTimer);
+      window._pastaTimer = setTimeout(() => { window._pastaClick = 0; }, 2000);
+
+      if (window._pastaClick >= 3) {
+        window._pastaClick = 0;
+
+        logoArea.classList.remove("brand-wiggle");
+        void logoArea.offsetWidth;
+        logoArea.classList.add("brand-wiggle");
+
+        const oldBubble = document.querySelector(".pasta-speech-bubble");
+        if (oldBubble) oldBubble.remove();
+
+        const bubble = document.createElement("div");
+        bubble.className = "pasta-speech-bubble";
+        bubble.textContent = "🍝 우리 같이 파티하자! 🎉";
+        document.body.appendChild(bubble);
+
+        requestAnimationFrame(() => bubble.classList.add("show"));
+
+        setTimeout(() => {
+          bubble.classList.remove("show");
+          setTimeout(() => bubble.remove(), 300);
+        }, 3200);
+
+        const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨", "🎉"];
+        for (let i = 0; i < 35; i++) {
+          setTimeout(() => {
+            const drop = document.createElement("div");
+            drop.className = "pasta-egg";
+            drop.textContent = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = Math.random() * 95 + "vw";
+            drop.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(drop);
+            setTimeout(() => drop.remove(), 4000);
+          }, i * 60);
+        }
+      }
+    });
+  </script>
+</body>
 </html>
+
