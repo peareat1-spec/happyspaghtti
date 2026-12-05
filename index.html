@@ -907,9 +907,9 @@
       }
     });
   }
-</script>
-<!-- 🍝 해피스파게티 숨겨진 이스터에그 (기존 코드 수정 없음) -->
+<!-- 🍝 해피스파게티 흔들흔들 말풍선 이스터에그 (기존 코드 수정 없음) -->
 <style>
+  /* 스파게티 비 내리기 */
   @keyframes pastaFall {
     0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
     100% { transform: translateY(105vh) rotate(360deg); opacity: 0.7; }
@@ -922,6 +922,51 @@
     pointer-events: none;
     animation: pastaFall linear forwards;
   }
+
+  /* 로고 흔들흔들 댄스 애니메이션 */
+  @keyframes logoWiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-10deg) scale(1.12); }
+    40% { transform: rotate(10deg) scale(1.12); }
+    60% { transform: rotate(-8deg) scale(1.08); }
+    80% { transform: rotate(8deg) scale(1.08); }
+  }
+  .brand-wiggle {
+    animation: logoWiggle 0.65s ease-in-out 2;
+  }
+
+  /* 귀여운 말풍선 스타일 */
+  .pasta-speech-bubble {
+    position: fixed;
+    top: 86px;
+    left: 36px;
+    background-color: #FFFDF8;
+    color: #4A3B32;
+    border: 2px solid #D96B43;
+    border-radius: 18px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(140, 90, 60, 0.2);
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  .pasta-speech-bubble::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    border-width: 0 8px 10px 8px;
+    border-style: solid;
+    border-color: transparent transparent #D96B43 transparent;
+  }
+  .pasta-speech-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 </style>
 
 <script>
@@ -932,7 +977,6 @@
 
     if (logoArea) {
       logoArea.style.cursor = "pointer";
-      logoArea.title = "해피스파게티";
       logoArea.addEventListener("click", function() {
         clickCount++;
         clearTimeout(clickTimer);
@@ -940,7 +984,30 @@
 
         if (clickCount === 5) {
           clickCount = 0;
-          const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨"];
+
+          // 1. 로고 흔들흔들!
+          logoArea.classList.remove("brand-wiggle");
+          void logoArea.offsetWidth; // 애니메이션 초기화
+          logoArea.classList.add("brand-wiggle");
+
+          // 2. 로고 아래 말풍선 띄우기
+          const existingBubble = document.querySelector(".pasta-speech-bubble");
+          if (existingBubble) existingBubble.remove();
+
+          const bubble = document.createElement("div");
+          bubble.className = "pasta-speech-bubble";
+          bubble.textContent = "🍝 우리 같이 파티하자! 🎉";
+          document.body.appendChild(bubble);
+
+          requestAnimationFrame(() => bubble.classList.add("show"));
+
+          setTimeout(() => {
+            bubble.classList.remove("show");
+            setTimeout(() => bubble.remove(), 300);
+          }, 3200);
+
+          // 3. 하늘에서 스파게티 파티 비 내리기
+          const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨", "🎉"];
           for (let i = 0; i < 35; i++) {
             setTimeout(() => {
               const drop = document.createElement("div");
@@ -952,11 +1019,11 @@
               setTimeout(() => drop.remove(), 4000);
             }, i * 60);
           }
-          alert("🍝 비밀 레시피 발견! 해피스파게티 스페셜 파티!");
         }
       });
     }
   })();
 </script>
+
 
 </html>
