@@ -992,6 +992,55 @@
       }
     });
   </script>
+  <!-- 🏷️ 카테고리 버튼과 영상 목록 자동 연결 -->
+  <script>
+    (function() {
+      window._activeCat = 'all';
+
+      window.filterVideos = function(category, clickedBtn) {
+        window._activeCat = category;
+
+        document.querySelectorAll('.category-tabs button').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        if (clickedBtn) clickedBtn.classList.add('active');
+
+        applyCategoryFilter();
+      };
+
+      function applyCategoryFilter() {
+        const cat = window._activeCat || 'all';
+        const cards = document.querySelectorAll('#video-grid .video-card');
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          let isMatch = false;
+
+          if (cat === 'all') {
+            isMatch = true;
+          } else if (cat === 'roblox') {
+            isMatch = text.includes('로블록스') || text.includes('roblox') || text.includes('문다다');
+          } else if (cat === 'high') {
+            isMatch = text.includes('고학년') || text.includes('로블록스') || text.includes('문다다');
+          } else if (cat === 'low') {
+            isMatch = text.includes('유아') || text.includes('저학년');
+          }
+
+          card.style.display = isMatch ? 'flex' : 'none';
+        });
+      }
+
+      // 새 영상을 올리거나 연령 버튼을 눌러도 선택한 카테고리가 유지되도록 자동 감시
+      const gridEl = document.getElementById('video-grid');
+      if (gridEl) {
+        const observer = new MutationObserver(() => applyCategoryFilter());
+        observer.observe(gridEl, { childList: true });
+      }
+    })();
+  </script>
+
+  
 </body>
+  
 </html>
 
