@@ -908,5 +908,55 @@
     });
   }
 </script>
+<!-- 🍝 해피스파게티 숨겨진 이스터에그 (기존 코드 수정 없음) -->
+<style>
+  @keyframes pastaFall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.7; }
+  }
+  .pasta-egg {
+    position: fixed;
+    top: -40px;
+    font-size: 32px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: pastaFall linear forwards;
+  }
+</style>
+
+<script>
+  (function() {
+    let clickCount = 0;
+    let clickTimer = null;
+    const logoArea = document.querySelector(".brand");
+
+    if (logoArea) {
+      logoArea.style.cursor = "pointer";
+      logoArea.title = "해피스파게티";
+      logoArea.addEventListener("click", function() {
+        clickCount++;
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
+
+        if (clickCount === 5) {
+          clickCount = 0;
+          const items = ["🍝", "🍅", "🧀", "🧆", "🌿", "✨"];
+          for (let i = 0; i < 35; i++) {
+            setTimeout(() => {
+              const drop = document.createElement("div");
+              drop.className = "pasta-egg";
+              drop.textContent = items[Math.floor(Math.random() * items.length)];
+              drop.style.left = Math.random() * 95 + "vw";
+              drop.style.animationDuration = (Math.random() * 2 + 2) + "s";
+              document.body.appendChild(drop);
+              setTimeout(() => drop.remove(), 4000);
+            }, i * 60);
+          }
+          alert("🍝 비밀 레시피 발견! 해피스파게티 스페셜 파티!");
+        }
+      });
+    }
+  })();
+</script>
 
 </html>
