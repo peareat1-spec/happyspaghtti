@@ -545,6 +545,14 @@
       💡 <strong>안내 (유튜브 오류 153 방지):</strong> 현재 내 컴퓨터 폴더(<code>file://</code>)에서 직접 파일을 여셨습니다. 유튜브 보안 정책상 로컬 파일 경로에서는 영상 재생이 차단(오류 153)될 수 있으니, <strong>VS Code Live Server</strong>나 <strong>GitHub Pages / Netlify</strong> 같은 웹 주소(<code>http://</code> 또는 <code>https://</code>)로 열어주세요!
     </div>
 
+
+    <div class="category-tabs">
+  <button class="active" onclick="filterVideos('all', this)">전체</button>
+  <button onclick="filterVideos('roblox', this)">로블록스</button>
+  <button onclick="filterVideos('high', this)">고학년</button>
+  <button onclick="filterVideos('low', this)">유아/저학년</button>
+</div>
+
     <!-- 운영자(큐레이터) 영상 등록 패널 -->
     <section class="curator-panel" id="curator-panel">
       <div class="curator-header">
@@ -882,4 +890,23 @@
     renderGrid();
   </script>
 </body>
+  <script>
+  function filterVideos(category, clickedBtn) {
+    document.querySelectorAll('.category-tabs button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    clickedBtn.classList.add('active');
+
+    const cards = document.querySelectorAll('.video-card');
+    cards.forEach(card => {
+      const categories = card.getAttribute('data-category') || '';
+      if (category === 'all' || categories.includes(category)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
 </html>
